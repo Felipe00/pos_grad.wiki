@@ -271,7 +271,7 @@ protected void onCreate(Bundle savedInstanceState) {
 
     rcvLivros = (RecyclerView) findViewById(R.id.rcv_livros);
         
-    Livro[] novaLista = getListDeLivros();
+    Livro[] novaLista = getListaDeLivros(); // Esse "getListaDeLivros" é um método que cria vários livros.
     LivroAdapter adapter = new LivroAdapter(novaLista);
       
     // O LinearLayoutManager e um auxiliar do recyclerview, ele ajuda a direcionar os itens dentro do recyclerview
@@ -280,6 +280,32 @@ protected void onCreate(Bundle savedInstanceState) {
     // Passo o adapter para o recyclerView
     rcvLivros.setAdapter(adapter);
     rcvLivros.setLayoutManager(llm);
+}
+
+/**
+ * Retorna uma lista de livros com titulos malucos, aqui eu criei apenas 2 livros para o tutorial
+ * não ficar extenso
+ *
+ * @return a crazy book list
+ */
+public Livro[] getListDeLivros() {
+    Livro[] listDeLivros = new Livro[10];
+    Livro livro = new Livro();
+
+    livro.setAutor("Felipe Costa");
+    livro.setQtdPaginas("130");
+    livro.setTitulo("Ensinando android básico no github");
+    listDeLivros[0] = livro;
+
+    /* Copie o bloco abaixo se quiser que apareça mais livros */
+    livro = new Livro();
+    livro.setAutor("Lucas ZXSCS");
+    livro.setQtdPaginas("175");
+    livro.setTitulo("Ensinando android básico no github 2");
+    listDeLivros[1] = livro;  // A cada livro novo, aumente o número da posição no vetor
+    
+    // O comando abaixo deve ser o último, não coloque livros após ele!!
+    return listDeLivros;
 }
 ```
 ## 7 - Considerações finais
